@@ -40,11 +40,14 @@ final class ReroutServiceProvider extends ServiceProvider
             $apiKey = $config->get('rerout.api_key');
             $apiKey = is_string($apiKey) ? $apiKey : '';
 
-            /** @var array{base_url?: string, timeout?: int} $options */
-            $options = [];
+            $configuredEnvironment = $config->get('rerout.environment', 'production');
+            $environment = $configuredEnvironment === 'sandbox' ? 'sandbox' : 'production';
 
-            $options['environment'] = (string) $config->get('rerout.environment', 'production');
-            $options['sandbox'] = (bool) $config->get('rerout.sandbox', false);
+            /** @var array{base_url?: string, environment: 'production'|'sandbox', sandbox: bool, timeout?: int} $options */
+            $options = [
+                'environment' => $environment,
+                'sandbox' => $config->get('rerout.sandbox', false) === true,
+            ];
 
             $baseUrl = $config->get('rerout.base_url');
             if (is_string($baseUrl) && $baseUrl !== '') {
