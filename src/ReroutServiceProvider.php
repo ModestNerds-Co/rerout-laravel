@@ -43,6 +43,9 @@ final class ReroutServiceProvider extends ServiceProvider
             /** @var array{base_url?: string, timeout?: int} $options */
             $options = [];
 
+            $options['environment'] = (string) $config->get('rerout.environment', 'production');
+            $options['sandbox'] = (bool) $config->get('rerout.sandbox', false);
+
             $baseUrl = $config->get('rerout.base_url');
             if (is_string($baseUrl) && $baseUrl !== '') {
                 $options['base_url'] = $baseUrl;

@@ -28,6 +28,8 @@ return [
     */
 
     'base_url' => env('REROUT_BASE_URL'),
+    'environment' => env('REROUT_ENVIRONMENT', 'production'),
+    'sandbox' => (bool) env('REROUT_SANDBOX', false),
 
     /*
     |--------------------------------------------------------------------------

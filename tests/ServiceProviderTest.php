@@ -68,6 +68,15 @@ final class ServiceProviderTest extends TestCase
         self::assertSame('https://staging.rerout.co', $client->baseUrl());
     }
 
+    public function testSandboxIsReadFromConfig(): void
+    {
+        $this->config()->set('rerout.api_key', 'rrk_test_' . str_repeat('a', 32));
+        $this->config()->set('rerout.sandbox', true);
+        $this->container()->forgetInstance(ReroutClient::class);
+
+        self::assertSame(\Rerout\Rerout::SANDBOX_BASE_URL, $this->container()->make(ReroutClient::class)->baseUrl());
+    }
+
     public function testApiKeyIsReadFromConfig(): void
     {
         // A blank api_key makes the SDK throw on construction — proving the
